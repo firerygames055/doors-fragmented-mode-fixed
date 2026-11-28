@@ -40,12 +40,12 @@ local entity = Spawner:Create({
 	},
 	Damage = {
 		Enabled = true,
-		Range = 10100000000,
+		Range = 100,
 		Amount = 125
 	},
 	Crucifixion = {
 		Enabled = true,
-		Range = 40,
+		Range = 50,
 		Resist = false,
 		Break = true
 	},
