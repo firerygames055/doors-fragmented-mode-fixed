@@ -7,12 +7,12 @@ local spawner = loadstring(game:HttpGet("https://raw.githubusercontent.com/Regul
 local entity = spawner.Create({
     Entity = {
         Name = "Daunt",
-        Asset = "rbxassetid://12805594154",
+        Asset = "https://github.com/firerygames055/doors-fragmented-mode-fixed/raw/refs/heads/main/Daunt%20V6.rbxm",
         HeightOffset = 0
     },
     Lights = {
         Flicker = {
-            Enabled = true,
+            Enabled = false,
             Duration = 1
         },
         Shatter = true,
@@ -24,7 +24,7 @@ local entity = spawner.Create({
     CameraShake = {
         Enabled = true,
         Range = 100,
-        Values = {1.5, 20, 0.1, 1} -- Magnitude, Roughness, FadeIn, FadeOut
+        Values = {3.5, 20, 0.1, 1} -- Magnitude, Roughness, FadeIn, FadeOut
     },
     Movement = {
         Speed = 100,
@@ -45,7 +45,7 @@ local entity = spawner.Create({
     },
     Crucifixion = {
         Enabled = true,
-        Range = 40,
+        Range = 50,
         Resist = false,
         Break = true
     },
