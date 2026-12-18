@@ -1,0 +1,296 @@
+---====== Core Services & Variables ======---
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local Lighting = game:GetService("Lighting")
+
+local LocalPlayer = Players.LocalPlayer
+local p_Gui = LocalPlayer:WaitForChild("PlayerGui")
+local m_UI = p_Gui:WaitForChild("MainUI")
+local init = m_UI:WaitForChild("Initiator")
+local Main_Game = require(init:WaitForChild("Main_Game"))
+
+local LatestRoom = ReplicatedStorage:WaitForChild("GameData"):WaitForChild("LatestRoom")
+
+-- Helper function for safely loading external scripts
+local function s_Load(targetUrl)
+    local ok, output = pcall(function() return game:HttpGet(targetUrl) end)
+    if ok and output and not output:match("404") then
+        local run = loadstring(output)
+        if run then pcall(run) end
+    end
+end
+
+---====== Intro Captions ======---
+task.spawn(function()
+    Main_Game.caption("Doors fragmented mode V5 fixed loaded", true)
+    task.wait(3)
+    Main_Game.caption("Don't share the script on any site, link, app or server", true)
+    
+    LatestRoom.Changed:Wait()
+    
+    Main_Game.caption("Doors fragmented mode initiated", true)
+    task.wait(3)
+    Main_Game.caption("Made by Noob_Playzz (Scripter)", true)
+    task.wait(3)
+    Main_Game.caption("Credits to thelostw3r and eoyoustme", true)
+end)
+
+---====== The Fragments Intro ======---
+task.spawn(function()
+    pcall(function()
+        LatestRoom.Changed:Wait()
+        local s = m_UI:WaitForChild("MainFrame"):WaitForChild("IntroText")
+        local intro = s:Clone()
+        intro.Parent = m_UI
+        intro.Name = "Fragment Mode Intro"
+        intro.Visible = true
+        intro.Text = "The Fragments"
+        intro.TextTransparency = 0
+        
+        pcall(function()
+            local introSnd = Instance.new("Sound")
+            introSnd.Name = "FragmentedIntroAudio"
+            introSnd.Volume = 3
+            introSnd.Parent = workspace
+            
+            local rawAudioUrl = "https://raw.githubusercontent.com/thelostw3r/ScriptsForMyModes/main/FragmentedHotel.mp3"
+            
+            if writefile and getcustomasset then
+                if not isfile("FragmentedHotel.mp3") then
+                    writefile("FragmentedHotel.mp3", game:HttpGet(rawAudioUrl))
+                end
+                introSnd.SoundId = getcustomasset("FragmentedHotel.mp3")
+            else
+                introSnd.SoundId = rawAudioUrl
+            end
+            introSnd:Play()
+        end)
+
+        TweenService:Create(intro.Underline, TweenInfo.new(3), {Size = UDim2.new(1.1, 0, 0.015, 6)}):Play()
+        task.wait(7)
+        TweenService:Create(intro.Underline, TweenInfo.new(1.3), {Size = UDim2.new(0.95, 0, 0.015, 6)}):Play()
+        task.wait(1)
+        TweenService:Create(intro.Underline, TweenInfo.new(2), {ImageTransparency = 1}):Play()
+        TweenService:Create(intro, TweenInfo.new(2), {TextTransparency = 1}):Play()
+        TweenService:Create(intro.Underline, TweenInfo.new(7), {Size = UDim2.new(0, 0, 0.015, 6)}):Play()
+        task.wait(2.3)
+        intro.Visible = false
+        task.wait(1)
+        intro:Destroy()
+    end)
+end)
+
+---====== Echo Sound ======---
+task.spawn(function()
+local soundService = game:GetService("SoundService")
+soundService.AmbientReverb = "ConcertHall"
+end)
+
+---====== Fog and Ambient Track ======---
+task.spawn(function()
+    Lighting.FogColor = Color3.fromRGB(25, 20, 45)
+    Lighting.FogStart = 0
+    Lighting.FogEnd = 60
+    Lighting.ClockTime = 0
+    Lighting.Brightness = 0.5
+    Lighting.GlobalShadows = true
+    Lighting.ExposureCompensation = -0.5
+    Lighting.Ambient = Color3.fromRGB(15, 12, 25)
+    Lighting.OutdoorAmbient = Color3.fromRGB(5, 5, 10)
+
+    for _, object in pairs(workspace:GetDescendants()) do
+        if object:IsA("BasePart") and (object.Name == "LightPart" or object.Name == "Lamp") then
+            local pointLight = Instance.new("PointLight")
+            pointLight.Color = Color3.fromRGB(255, 190, 110)
+            pointLight.Brightness = 1.8
+            pointLight.Range = 14
+            pointLight.Shadows = true
+            pointLight.Parent = object
+
+            object.Material = Enum.Material.Neon
+            object.Transparency = 0.2
+        end
+    end
+
+    local colorCorrection = Lighting:FindFirstChild("GameColor") or Instance.new("ColorCorrectionEffect")
+    colorCorrection.Name = "GameColor"
+    colorCorrection.Parent = Lighting
+    colorCorrection.Contrast = 0.1
+    colorCorrection.Saturation = -0.05
+end)
+
+task.spawn(function()
+    local cue2 = Instance.new("Sound")
+    cue2.Parent = workspace
+    cue2.Name = "Spawn"
+    cue2.SoundId = "rbxassetid://9113731836"
+    cue2.Volume = 1
+    cue2.PlaybackSpeed = 1
+    cue2.Looped = true
+    cue2:Play()
+end)
+
+---====== Info UI ======---
+task.spawn(function()
+    task.wait(1)
+    pcall(function()
+        local scr = Instance.new("ScreenGui")
+        scr.Name = "FragmentedInfoUI"
+        scr.ResetOnSpawn = false
+        scr.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+        scr.Parent = p_Gui
+
+        local btn = Instance.new("ImageButton")
+        btn.Name = "InfoButton"
+        btn.Size = UDim2.new(0, 80, 0, 80)
+        btn.Position = UDim2.new(0, 0, 0, 0)
+        btn.BackgroundTransparency = 1
+        btn.Image = "rbxassetid://119271927319588"
+        btn.Parent = scr
+
+        local frm = Instance.new("Frame")
+        frm.Name = "InfoMenu"
+        frm.Size = UDim2.new(0, 420, 0, 260)
+        
+        local pos_H = UDim2.new(0.5, -210, 1, 50)
+        local pos_V = UDim2.new(0.5, -210, 0.5, -130)
+        
+        frm.Position = pos_H
+        frm.BackgroundColor3 = Color3.fromRGB(95, 67, 48)
+        frm.BorderSizePixel = 2
+        frm.BorderColor3 = Color3.fromRGB(20, 20, 20)
+        frm.Visible = false
+        frm.Parent = scr
+
+        local lbl = Instance.new("TextLabel")
+        lbl.Size = UDim2.new(1, -30, 1, -60)
+        lbl.Position = UDim2.new(0, 15, 0, 15)
+        lbl.BackgroundTransparency = 1
+        lbl.TextColor3 = Color3.fromRGB(196, 164, 132)
+        lbl.TextSize = 18
+        lbl.Font = Enum.Font.Oswald
+        lbl.TextWrapped = true
+        lbl.TextXAlignment = Enum.TextXAlignment.Center
+        lbl.TextYAlignment = Enum.TextYAlignment.Center
+        lbl.Text = "Credits to Nhankg for providing a few assets and the new guiding light music, Eouyoustme for a few entities, brylesantos38 for making a better version of rebound, TheJabiss for making the OG mode, And me for fixing a lot of entities and adding achievements. Hope you have fun playing this :)"
+        lbl.Parent = frm
+
+        local cls = Instance.new("TextButton")
+        cls.Name = "CloseButton"
+        cls.Size = UDim2.new(0, 130, 0, 35)
+        cls.Position = UDim2.new(0.5, -65, 1, -45)
+        cls.BackgroundColor3 = Color3.fromRGB(65, 45, 32)
+        cls.TextColor3 = Color3.fromRGB(196, 164, 132)
+        cls.TextSize = 16
+        cls.Font = Enum.Font.Oswald
+        cls.Text = "Close"
+        cls.Parent = frm
+
+        local isOpen = false
+        local t_Info = TweenInfo.new(0.3, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
+
+        local function toggle()
+            if not isOpen then
+                isOpen = true
+                frm.Visible = true
+                TweenService:Create(frm, t_Info, {Position = pos_V}):Play()
+            else
+                isOpen = false
+                local c_Tween = TweenService:Create(frm, t_Info, {Position = pos_H})
+                c_Tween:Play()
+                c_Tween.Completed:Connect(function()
+                    if not isOpen then frm.Visible = false end
+                end)
+            end
+        end
+
+        btn.MouseButton1Click:Connect(toggle)
+        cls.MouseButton1Click:Connect(toggle)
+    end)
+end)
+
+---====== Custom Mechanics & Loadstrings ======---
+local CustomMechanics = {
+    "https://raw.githubusercontent.com/firerygames055/doors-fragmented-mode-agony/refs/heads/main/agony%20waiting%20mechanism",
+    "https://raw.githubusercontent.com/Junbbinopro/Guiding-light-candle/refs/heads/main/Candle",
+    "https://raw.githubusercontent.com/firerygames055/doors-fragmented-mode-new-door-50-music/refs/heads/main/script",
+    "https://raw.githubusercontent.com/firerygames055/doors-fragmented-mode-updated-sprint/refs/heads/main/fragmented%20mode%20updated%20sprint"
+}
+
+for _, url in ipairs(CustomMechanics) do
+    task.spawn(function() s_Load(url) end)
+end
+
+---====== Door Material Changer & Opening Sound ======---
+LatestRoom.Changed:Connect(function()
+    task.wait(0.1)
+    pcall(function()
+        local room = workspace.CurrentRooms:FindFirstChild(tostring(LatestRoom.Value))
+        if room and room:FindFirstChild("Door") and room.Door:FindFirstChild("Door") then
+            room.Door.Door.Open.SoundId = "rbxassetid://833871080"
+            room.Door.Door.Material = Enum.Material.Rock
+            if room.Door.Door:FindFirstChild("Sign") then
+                room.Door.Door.Sign.Material = Enum.Material.Rock
+            end
+        end
+    end)
+end)
+
+---====== Monster Appearances & Sounds ======---
+pcall(function()
+    local Ents = ReplicatedStorage:WaitForChild("Entities")
+    Ents.Screech.Top.Eyes.Color = Color3.fromRGB(255, 0, 0)
+    
+    local Mods = init.Main_Game.RemoteListener.Modules
+    Mods.Screech.Caught.SoundId = "rbxassetid://17642270436"
+    Mods.Screech.Caught.PlaybackSpeed = 1
+    Mods.Screech.Attack.SoundId = "rbxassetid://75725601034313"
+    Mods.HideMonster.Scare.SoundId = "rbxassetid://9126213741"
+    Mods.SpiderJumpscare.Scare.SoundId = "rbxassetid://8080941676"
+end)
+
+---====== Entity Spawner (With Anti-Overlap Protection) ======---
+local EntityList = {
+    { waitTime = 650, waitForRoom = true,  url = "https://raw.githubusercontent.com/firerygames055/doors-fragmented-mode-fixed/refs/heads/main/Blaze%20entity" },
+    { waitTime = 500, waitForRoom = true,  url = "https://raw.githubusercontent.com/eoyoustme/ohh/b4925f04895ca7d0ce90f9c72a08fb00325b9d6a/HUNGERED" },
+	{ waitTime = 350, waitForRoom = true,  url = "https://raw.githubusercontent.com/firerygames055/Rebound-LATEST-VERSION/refs/heads/main/Rebound" },
+	{ waitTime = 400, waitForRoom = true,  url = "https://raw.githubusercontent.com/firerygames055/torment-better-version/refs/heads/main/torment" },
+	{ waitTime = 35,  waitForRoom = false, url = "https://raw.githubusercontent.com/firerygames055/fragmented-mode-daze-fixed/refs/heads/main/daze%20fixed" },
+	{ waitTime = 330, waitForRoom = false, url = "https://raw.githubusercontent.com/eoyoustme/ohh/refs/heads/main/Draft1" },
+	{ waitTime = 220, waitForRoom = false, url = "https://raw.githubusercontent.com/firerygames055/fluster/refs/heads/main/fluster" },
+	{ waitTime = 450, waitForRoom = true,  url = "https://raw.githubusercontent.com/eoyoustme/Script/refs/heads/main/Detph1" },
+	{ waitTime = 200, waitForRoom = true,  url = "https://raw.githubusercontent.com/talales/Ngakh/refs/heads/main/perator" },
+	{ waitTime = 300, waitForRoom = true,  url = "https://raw.githubusercontent.com/firerygames055/struggle-this-time-with-achievement/refs/heads/main/struggled" },
+	{ waitTime = 30,  waitForRoom = true,  url = "https://raw.githubusercontent.com/firerygames055/dread-fixed/refs/heads/main/dread%20dependency%201" },
+	{ waitTime = 120, waitForRoom = false, url = "https://raw.githubusercontent.com/firerygames055/muffler-fixed/refs/heads/main/muffler%20fixed" },
+	{ waitTime = 550, waitForRoom = true,  url = "https://raw.githubusercontent.com/eoyoustme2/dm123/refs/heads/main/Fallacy" },
+	{ waitTime = 255, waitForRoom = true,  url = "https://raw.githubusercontent.com/firerygames055/hallucinate-fixed-version/refs/heads/main/halluicnate" },
+	{ waitTime = 280, waitForRoom = false, url = "https://raw.githubusercontent.com/firerygames055/doors-fragmented-mode-fixed/refs/heads/main/Revoker" },
+	{ waitTime = 190, waitForRoom = true,  url = "https://raw.githubusercontent.com/firerygames055/disturbance/refs/heads/main/disturbance" },
+	{ waitTime = 390, waitForRoom = true,  url = "https://raw.githubusercontent.com/firerygames055/doors-fragmented-mode-fixed/refs/heads/main/Hustle%20entity" },
+	{ waitTime = 470, waitForRoom = true,  url = "https://raw.githubusercontent.com/firerygames055/doors-fragmented-mode-fixed/refs/heads/main/Daunt%20reignited" },
+	{ waitTime = 320, waitForRoom = true,  url = "https://raw.githubusercontent.com/firerygames055/doors-fragmented-mode-fixed/refs/heads/main/Greed%20fragmented%20version" }
+}
+local spawningCooldown = false
+for _, entity in ipairs(EntityList) do
+task.spawn(function()
+while true do
+task.wait(entity.waitTime)
+if entity.waitForRoom then
+LatestRoom.Changed:Wait()
+-- Prevent multiple room-triggered entities from spawning on the exact same door
+while spawningCooldown do
+task.wait(1)
+end
+spawningCooldown = true
+s_Load(entity.url)
+task.delay(8, function()
+spawningCooldown = false
+end)
+else
+s_Load(entity.url)
+end
+end
+end)
+end
