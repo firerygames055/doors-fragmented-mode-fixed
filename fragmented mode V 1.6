@@ -1,3 +1,8 @@
+---====== Echo ======---
+task.spawn(function()
+local soundService = game:GetService("SoundService")
+soundService.AmbientReverb = "ConcertHall"
+end)
 ---====== Core Services & Variables ======---
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -269,7 +274,7 @@ local EntityList = {
 	{ waitTime = 280, waitForRoom = false, url = "https://raw.githubusercontent.com/firerygames055/doors-fragmented-mode-fixed/refs/heads/main/Revoker" },
 	{ waitTime = 190, waitForRoom = true,  url = "https://raw.githubusercontent.com/firerygames055/disturbance/refs/heads/main/disturbance" },
 	{ waitTime = 390, waitForRoom = true,  url = "https://raw.githubusercontent.com/firerygames055/doors-fragmented-mode-fixed/refs/heads/main/Hustle%20entity" },
-	{ waitTime = 470, waitForRoom = true,  url = "https://raw.githubusercontent.com/firerygames055/doors-fragmented-mode-fixed/refs/heads/main/Daunt%20reignited" },
+	{ waitTime = 470, waitForRoom = false,  url = "https://raw.githubusercontent.com/firerygames055/doors-fragmented-mode-fixed/refs/heads/main/Daunt.lua" },
 	{ waitTime = 320, waitForRoom = true,  url = "https://raw.githubusercontent.com/firerygames055/doors-fragmented-mode-fixed/refs/heads/main/Greed%20fragmented%20version" }
 }
 local spawningCooldown = false
